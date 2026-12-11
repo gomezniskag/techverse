@@ -1,0 +1,9 @@
+Flask
+Flask-SQLAlchemy
+Flask-WTF
+Flask-Login
+Werkzeug
+python-dotenv
+groq
+gunicorn
+psycopg2-binary

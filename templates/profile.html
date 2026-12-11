@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Mon Profil - TechVerse</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background: #f8f9fa; }
+        .header { background: #111; color: white; padding: 20px 5%; display: flex; justify-content: space-between; align-items: center; }
+        .header a { color: #ccc; text-decoration: none; font-size: 14px; margin-left: 15px;}
+        .header a:hover { color: white; }
+        .container { padding: 40px 5%; max-width: 1000px; margin: auto; }
+        h1 { margin-bottom: 30px; color: #111; }
+        .commande-card { background: white; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); margin-bottom: 20px; overflow: hidden; }
+        .commande-header { background: #f1f1f1; padding: 15px 20px; display: flex; justify-content: space-between; border-bottom: 1px solid #ddd; font-size: 14px; }
+        .commande-body { padding: 20px; }
+        .article-commande { display: flex; align-items: center; gap: 15px; margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 15px;}
+        .article-commande img { width: 50px; height: 50px; object-fit: contain; }
+        .badge { background: #28a745; color: white; padding: 3px 8px; border-radius: 3px; font-size: 12px; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h2>Mon Profil</h2>
+        <div>
+            <span style="font-size: 13px;">{{ current_user.email }}</span>
+            <a href="/"><i class="fa-solid fa-house"></i> Retour au site</a>
+            <a href="/api/logout"><i class="fa-solid fa-right-from-bracket"></i> Déconnexion</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1>Historique de mes commandes</h1>
+        
+        {% if not commandes %}
+            <p style="color: #666;">Vous n'avez pas encore passé de commande.</p>
+        {% endif %}
+
+        {% for cmd in commandes %}
+        <div class="commande-card">
+            <div class="commande-header">
+                <div><strong>Commande #{{ cmd.id }}</strong> - Passée le {{ cmd.date_commande.strftime('%d/%m/%Y à %H:%M') }}</div>
+                <div>Total : <strong>{{ cmd.total }} €</strong> <span class="badge">Expédiée</span></div>
+            </div>
+            <div class="commande-body">
+                {% for item in cmd.items %}
+                <div class="article-commande">
+                    <img src="{{ item.product.image }}">
+                    <div>
+                        <h4 style="font-size: 14px;">{{ item.product.nom }}</h4>
+                        <p style="font-size: 13px; color: #666;">Prix : {{ item.product.prix }} €</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</body>
+</html>
